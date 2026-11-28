@@ -40,6 +40,8 @@ from core.drop_plan import DropKind, plan_drop
 from core.compare_worker import CompareWorker
 from ui.compare_dialog import SbomCompareDialog
 from ui.compare_setup_dialog import CompareSetupDialog
+from ui.relationship_dialog import RelationshipDialog
+from core.relationship_edit import apply_plan as apply_relationship_plan
 from ui import theme
 from ui.widgets import ISSUE_ROLE, TreeIssueDelegate, strip_leading_emoji
 import time
@@ -66,6 +68,7 @@ class MainWindow(QMainWindow):
         self._compare_busy = False  # SBOM 比較の実行中か
         self._compare_progress = None
         self._compare_dialogs = []  # 開いている比較ウィンドウ（参照を保持する）
+        self._rel_dialog = None  # Relationship 編集ウィンドウ（同時に 1 つだけ開く）
         self._compare_mode = self._load_compare_mode()
         self._compare_groups = self._load_compare_groups()
         self.validation_worker = None
@@ -163,6 +166,11 @@ class MainWindow(QMainWindow):
         self.act_compare.triggered.connect(self.compare_with_another_sbom)
         self.act_compare_saved = file_menu.addAction(t("main.menu.compare_saved"))
         self.act_compare_saved.triggered.connect(self.compare_with_saved_file)
+
+        # --- Relationship の編集（専用ウィンドウ） ---
+        file_menu.addSeparator()
+        self.act_relationship = file_menu.addAction(t("relview.menu.open"))
+        self.act_relationship.triggered.connect(self.open_relationship_editor)
 
         file_menu.addSeparator()
 
@@ -327,6 +335,7 @@ class MainWindow(QMainWindow):
         self.act_excel_export.setEnabled(enabled)
         self.act_excel_import.setEnabled(enabled)
         self.act_compare.setEnabled(enabled)
+        self.act_relationship.setEnabled(enabled)
         self._refresh_compare_saved_action()
 
     def _refresh_compare_saved_action(self):
@@ -604,6 +613,8 @@ class MainWindow(QMainWindow):
         if not self._maybe_save_changes():
             event.ignore()
             return
+        if self._rel_dialog is not None:             # 未適用の確認は _maybe_save_changes で済んでいるので、そのまま閉じる
+            self._rel_dialog.force_close()
         for dlg in list(self._compare_dialogs):      # 独立ウィンドウの比較結果も一緒に閉じる
             dlg.close()
         QApplication.instance().removeEventFilter(self)
@@ -653,6 +664,8 @@ class MainWindow(QMainWindow):
 
     def _open_path(self, file_path: str, after_open=None):
         """SBOM を読み込む（メニューの Open と D&D の共通処理）。after_open は読み込み成功後に呼ぶ関数。"""
+        if self._rel_dialog is not None:             # 別の SBOM に替わるので、Relationship 編集ウィンドウは閉じる
+            self._rel_dialog.force_close()
         self._parse_busy = True
         self._after_open = after_open
         self.last_dir = os.path.dirname(file_path)
@@ -891,6 +904,8 @@ class MainWindow(QMainWindow):
     @Slot(object)
     def on_detail_node_updated(self, updated_node: SBOMNode):
         """DetailPanel でノードが保存・更新されたとき、ツリービュー側の表示を同期させる"""
+        if self._rel_dialog is not None:
+            self._rel_dialog.refresh_display()
         self._set_modified(True)
         self._edit_revision += 1
         # Document Information の編集内容を DocumentRoot 側の properties にも反映
@@ -1077,6 +1092,8 @@ class MainWindow(QMainWindow):
         for node in result.nodes:
             DetailPanel._refresh_node_label(node)
         self._refresh_tree_items(result.nodes)
+        if self._rel_dialog is not None:
+            self._rel_dialog.refresh_display()
 
         # 詳細パネルに表示中のノードが変わっていたら再表示
         current = getattr(self.detail_panel, "current_node", None)
@@ -1309,6 +1326,8 @@ class MainWindow(QMainWindow):
             return None
         if not self._commit_pending_edit():          # 編集中の内容を先に確定/破棄
             return None
+        if self._rel_dialog is not None and not self._rel_dialog.confirm_discard():
+            return None
 
         res = adopt_new_side(self.current_root_node, diffs, self._make_node, include_removed)
 
@@ -1340,7 +1359,80 @@ class MainWindow(QMainWindow):
             self._log_html("warn", html.escape(t("adopt.main.log_skipped", name=d.name, reason=reason)))
         if res.changed:
             self._log_html("muted", html.escape(t("excel.main.stale_validation")))
+        if self._rel_dialog is not None:             # パッケージの追加・削除で関係が変わるので、作り直す
+            self._rel_dialog.reload()
         return res
+
+    # ------------------------------------------------------------------
+    # Relationship の編集（専用ウィンドウ）
+    # ------------------------------------------------------------------
+    def open_relationship_editor(self):
+        """Relationship を親→子のツリーで編集するウィンドウを開く（開いていれば前面に出す）"""
+        if not self.current_root_node:
+            self._warn_box("main.warn.load_first")
+            return
+        if self._rel_dialog is not None:
+            self._rel_dialog.show()
+            self._rel_dialog.raise_()
+            self._rel_dialog.activateWindow()
+            return
+        dlg = RelationshipDialog(root_getter=lambda: self.current_root_node,
+                                 apply_callback=self._apply_relationship_plan,
+                                 jump_callback=self._jump_to_node,
+                                 parent=None)             # 独立ウィンドウ（比較ウィンドウと同じ）
+        self._rel_dialog = dlg
+        dlg.finished.connect(lambda _code=0, d=dlg: self._forget_rel_dialog(d))
+        dlg.show()
+
+    def _forget_rel_dialog(self, dlg):
+        if self._rel_dialog is dlg:
+            self._rel_dialog = None
+
+    def _apply_relationship_plan(self, plan):
+        """Relationship 編集ウィンドウの「適用」: 差分を SBOM に反映し、メイン画面を同期する。None=中止"""
+        if self._is_busy():
+            self._warn_box("relview.main.busy")
+            return None
+        if not self._commit_pending_edit():
+            return None
+
+        res = apply_relationship_plan(self.current_root_node, plan, self._make_node)
+        if res.changed:
+            self._rebuild_relations_folder(res.created_folder)
+            current = getattr(self.detail_panel, "current_node", None)
+            if current is not None:
+                if any(current is n for n in res.removed):
+                    self.detail_panel.clear_display()
+                elif any(current is n for n in res.modified):
+                    self.detail_panel.update_display(current)
+            self._edit_revision += 1
+            self._set_modified(True)
+
+        self._log("success", "relview.main.applied_log", gap=True,
+                  added=len(res.added), removed=len(res.removed), modified=len(res.modified))
+        if res.changed:
+            self._log_html("muted", html.escape(t("excel.main.stale_validation")))
+        return res
+
+    def _rebuild_relations_folder(self, created: bool):
+        """Relationships フォルダの表示だけを作り直す（フォルダを新しく作ったときはツリー全体）"""
+        root_item = self.tree_model.item(0, 0)
+        if created or root_item is None:
+            self._rebuild_tree()
+            return
+        for row in range(root_item.rowCount()):
+            folder_item = root_item.child(row, 0)
+            node = folder_item.data(Qt.ItemDataRole.UserRole) if folder_item is not None else None
+            if node is not None and node.node_type == "relations_folder":
+                self.tree_view.setUpdatesEnabled(False)
+                try:
+                    folder_item.removeRows(0, folder_item.rowCount())
+                    for child in sorted(node.children, key=lambda x: x.name.lower()):
+                        self.populate_tree(child, folder_item)
+                finally:
+                    self.tree_view.setUpdatesEnabled(True)
+                return
+        self._rebuild_tree()
 
     def _forget_compare_dialog(self, dlg):
         if dlg in self._compare_dialogs:
@@ -1543,6 +1635,8 @@ class MainWindow(QMainWindow):
         """ファイルを閉じる/開き直す前の未保存確認。True=続行 / False=キャンセル"""
         if not self._commit_pending_edit():
             return False
+        if self._rel_dialog is not None and not self._rel_dialog.confirm_discard():
+            return False
         if not (self._modified and self.current_root_node):
             return True
 
@@ -1672,3 +1766,4 @@ class MainWindow(QMainWindow):
                     self._apply_node_appearance(item, node)
                 if item.rowCount():
                     stack.append(item)
+

@@ -11,7 +11,7 @@
   "adopt.ui.uncheck_all": "すべてのチェックを外す",
   "adopt.ui.nothing_checked": "反映する行にチェックを付けてください。",
   "adopt.ui.status_counts": "{shown} 件表示 / {checked} 件チェック",
-  "adopt.ui.status_counts_hidden": "{shown} 件表示 / {checked} 件チェック（非表示の {hidden} 件を含む）",  "adopt.ui.nothing": "反映できる差分がありません（未変更の行は対象外です）。",
+  "adopt.ui.status_counts_hidden": "{shown} 件表示 / {checked} 件チェック（非表示の {hidden} 件を含む）",  
   "adopt.ui.confirm": "{n} 件の差分を、メイン画面の SBOM に反映します。\n追加 {add} 件 / 変更 {change} 件 / 削除 {remove} 件",
   "adopt.ui.confirm_info": "反映後は『未保存』の状態になり、保存するまでファイルは変わりません。B 側の Relationships は反映されません。",
   "adopt.ui.include_removed": "B に無いパッケージ（{n} 件）も A から削除する",

@@ -383,7 +383,6 @@ class SbomCompareDialog(QDialog):
         btn_swap.setToolTip(t("compare.ui.swap_tip"))
         btn_swap.clicked.connect(self._swap)
         bottom.addWidget(btn_swap)
-        self.btn_adopt = QPushButton(t("adopt.ui.button"))
 
         # 「チェック」メニュー
         self.btn_check = QPushButton(t("adopt.ui.check_menu"))
