@@ -82,7 +82,9 @@ class RelTreeModel(QAbstractItemModel):
 
     # -- グラフの設定 -----------------------------------------------------------
 
-    def set_graph(self, graph: Optional[RelGraph]) -> None:
+    def set_graph(self, graph: Optional[RelGraph], eager: bool = False) -> None:
+        """eager=True は全ノードを先に作る（テスト用。QAbstractItemModelTester は fetchMore を
+        modelReset の処理中に同期で呼ぶため、遅延展開のモデルとは相性が悪い）。通常は使わない。"""
         self.beginResetModel()
         self.graph = graph
         self._by_pid = {}
@@ -101,7 +103,20 @@ class RelTreeModel(QAbstractItemModel):
             for i, k in enumerate(kids):
                 k.row = i
             self._root.children = kids
+            if eager:
+                self._load_all()
         self.endResetModel()
+
+    def _load_all(self) -> None:
+        stack = list(self._root.children)
+        while stack:
+            node = stack.pop()
+            if node.loaded:
+                continue
+            if self._expected(node) > 0:
+                node.children = self._build_children(node)
+                stack.extend(node.children)
+            node.loaded = True
 
     def _new_node(self, kind: str, pid: str, link: Optional[Link], parent: RelNode) -> RelNode:
         node = RelNode(kind, pid, link, parent)
@@ -211,6 +226,8 @@ class RelTreeModel(QAbstractItemModel):
     def index(self, row, column, parent=QModelIndex()):
         if column < 0 or column >= len(self.HEADER_KEYS):
             return QModelIndex()
+        if parent.isValid() and parent.column() != 0:          # 子を持てるのは列 0 のインデックスだけ
+            return QModelIndex()
         pnode = self.node_of(parent)
         if not 0 <= row < len(pnode.children):
             return QModelIndex()
@@ -235,16 +252,22 @@ class RelTreeModel(QAbstractItemModel):
         return len(self.HEADER_KEYS)
 
     def hasChildren(self, parent=QModelIndex()):
+        if parent.isValid() and parent.column() != 0:
+            return False
         node = self.node_of(parent)
         if node.loaded:
             return bool(node.children)
         return self._expected(node) > 0
 
     def canFetchMore(self, parent):
+        if parent.isValid() and parent.column() != 0:
+            return False
         node = self.node_of(parent)
         return not node.loaded and self._expected(node) > 0
 
     def fetchMore(self, parent):
+        if parent.isValid() and parent.column() != 0:
+            return
         node = self.node_of(parent)
         if node.loaded:
             return
@@ -481,17 +504,34 @@ class RelTreeView(QTreeView):
             return
         idx, target = self._target_at(event.position().toPoint())
         copy = bool(event.modifiers() & Qt.KeyboardModifier.ControlModifier)
-        key = (id(target), copy)
-        if key != self._last_key:
-            self._last_key = key
-            self._verdict = self.evaluate(self._drag_sources, target, copy)
-            self._set_drop(idx if idx.isValid() else None, target is None, self._verdict.ok)
-            self.hint.emit(self._verdict.text, self._verdict.ok)
-        if self._verdict.ok:
+        verdict = self.drag_move(target, idx, copy)
+        if verdict.ok:
             event.setDropAction(Qt.DropAction.CopyAction if copy else Qt.DropAction.MoveAction)
             event.accept()
         else:
             event.ignore()
+
+    def drag_move(self, target: Optional[RelNode], index: QModelIndex, copy: bool) -> Verdict:
+        """ドラッグ中の可否判定と枠・メッセージの更新（イベントから切り出してあり、テストから直接呼べる）。"""
+        key = (id(target), copy)
+        if key != self._last_key:
+            self._last_key = key
+            self._verdict = self.evaluate(self._drag_sources, target, copy)
+            self._set_drop(index if index.isValid() else None, target is None, self._verdict.ok)
+            self.hint.emit(self._verdict.text, self._verdict.ok)
+        return self._verdict
+
+    def drop_onto(self, target: Optional[RelNode], copy: bool, defer: bool = True) -> bool:
+        """ドロップの実行（テストでは defer=False で即時に実行できる）。"""
+        if not self._drag_sources or self.perform is None:
+            return False
+        sources = list(self._drag_sources)
+        self._set_drop(None, False, False)
+        if defer:
+            QTimer.singleShot(0, lambda: self.perform(sources, target, copy))
+        else:
+            self.perform(sources, target, copy)
+        return True
 
     def dragLeaveEvent(self, event):
         self._last_key = None
@@ -505,12 +545,10 @@ class RelTreeView(QTreeView):
             return
         _, target = self._target_at(event.position().toPoint())
         copy = bool(event.modifiers() & Qt.KeyboardModifier.ControlModifier)
-        sources = list(self._drag_sources)
-        self._set_drop(None, False, False)
         # Qt の標準処理（移動元の行を消す）に回さない。実際の変更は少し後にイベントの外で行う
         event.setDropAction(Qt.DropAction.CopyAction)
         event.accept()
-        QTimer.singleShot(0, lambda: self.perform(sources, target, copy))
+        self.drop_onto(target, copy)
 
     # -- ドロップ先の枠 ---------------------------------------------------------
 
@@ -1150,12 +1188,8 @@ class RelationshipDialog(QDialog):
 
     # -- 適用・閉じる -----------------------------------------------------------
 
-    def _apply(self) -> bool:
-        """SBOM に反映する。反映した（または反映するものが無かった）ら True"""
-        plan: RelPlan = self._session.build_plan()
-        if plan.is_empty:
-            self.status.setText(t("relview.apply.nothing"))
-            return True
+    def _confirm_apply(self, plan: RelPlan) -> bool:
+        """適用前の確認（差分サマリと、循環が残っているときの警告）。テストでは差し替える。"""
         text = t("relview.apply.confirm", added=len(plan.added), removed=len(plan.removed),
                  modified=len(plan.modified))
         n_cycles = len(self._model.cycles)
@@ -1170,7 +1204,15 @@ class RelationshipDialog(QDialog):
         box.setDefaultButton(btn_cancel)
         box.setEscapeButton(btn_cancel)
         box.exec()
-        if box.clickedButton() is not btn_ok:
+        return box.clickedButton() is btn_ok
+
+    def _apply(self) -> bool:
+        """SBOM に反映する。反映した（または反映するものが無かった）ら True"""
+        plan: RelPlan = self._session.build_plan()
+        if plan.is_empty:
+            self.status.setText(t("relview.apply.nothing"))
+            return True
+        if not self._confirm_apply(plan):
             return False
 
         res: Optional[ApplyResult] = self._apply_cb(plan)
