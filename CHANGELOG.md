@@ -8,6 +8,14 @@ SBOMcraft のすべての重要な変更はこのファイルに記録されま�
 ## [Unreleased]
 
 ---
+## [v0.7.7.0] - 2026-12-01
+
+### 追加 (Added)
+* **Rlationship編集機能**
+  * FileメニューにRelationshipの編集メニューを追加
+  * Relationshipの編集ダイアログでD&Dなどで編集可能
+
+---
 ## [v0.7.6.0] - 2026-11-28
 
 ### 追加 (Added)

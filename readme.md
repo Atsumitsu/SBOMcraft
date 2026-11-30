@@ -9,6 +9,7 @@ It supports SPDX 2.3 JSON import/export and provides experimental SPDX 3.1 JSON-
 ## Features
 
 - Fast SPDX 2.3 JSON parsing and visualization
+- Tree view of relationships and drag-and-drop editing
 - SPDX 2.3 JSON editing
 - Experimental SPDX 3.1 JSON-LD export
 - NTIA minimum elements validation
@@ -23,7 +24,7 @@ It supports SPDX 2.3 JSON import/export and provides experimental SPDX 3.1 JSON-
 
 SBOMcraft supports both Japanese and English user interfaces.
 
-The display language is automatically selected based on the Windows display language and can also be changed manually within the application.
+The display language is automatically selected based on the Windows display language. You can also change it manually via the "Language" option in the File menu (changes will take effect after a restart).
 
 ## Supported Formats
 
@@ -59,7 +60,7 @@ The display language is automatically selected based on the Windows display lang
 
 > **Note**
 >
-> The validation engine is an independent implementation provided by SBOMcraft and is not an official NTIA or CISA validation tool.
+> The validation engine is an independent implementation provided by SBOMcraft and is not an official CISA validation tool.
 >
 > For validation details, see `VALIDATION_RULE_CISA2026.md`.
 
@@ -73,6 +74,7 @@ The display language is automatically selected based on the Windows display lang
 - Retrieve SPDX License information.
 - Check license identifiers used in the SBOM against SPDX License List definitions.
 - Export validation results to CSV format.
+- An internet connection is required to retrieve the SPDX License List (it is fetched from spdx.org).
 
 ### SBOM Editing
 
@@ -82,6 +84,16 @@ The display language is automatically selected based on the Windows display lang
 - Import modified Excel files back into the SBOM.
 
 For details, see `excel_integration_guide.md`.
+
+### Editing Relationships
+
+- Relationships are displayed in a parent-to-child tree structure based on packages, and can be reassigned via drag-and-drop.
+- Drag an item to move it; hold the Ctrl key while dragging to copy it. If an item cannot be dropped in a specific location, it will be highlighted with a red border, accompanied by an explanation.
+- Packages that are not part of any relationship are grouped under "Unrelated (Isolated)"; you can drag items from this group to establish new dependencies.
+- Operations that would create a circular dependency are disallowed. If a circular dependency already exists within an SBOM, it will not be expanded infinitely; instead, it is marked with a 🔁 symbol, allowing you to identify and remove it.
+- Changes are not applied to the SBOM until you click "Apply." Undo and redo functions are supported.
+- You can toggle the relationship types displayed (the default is `DEPENDS_ON`). Relationships that are not currently displayed remain unchanged.
+- These operations apply specifically to relationships between packages. Relationships involving Files, ExtractedLicenses, or `SPDXRef-DOCUMENT` are preserved as-is.
 
 ### SBOM Comparison
 
@@ -96,6 +108,7 @@ For details, see `excel_integration_guide.md`.
   - purl Only
 - Highlight potentially important changes such as checksum mismatches.
 - Export comparison results to CSV.
+- Apply the values from the selected rows in side B to the current SBOM.
 
 ### Drag & Drop Support
 
