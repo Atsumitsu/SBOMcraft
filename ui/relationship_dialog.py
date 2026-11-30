@@ -1226,10 +1226,10 @@ class RelationshipDialog(QDialog):
                               modified=len(res.modified)))
         return True
 
-    def closeEvent(self, event):
+    def _confirm_close(self) -> bool:
+        """閉じてよいか。未適用の変更があれば「適用して閉じる / 破棄して閉じる / キャンセル」を選ばせる。"""
         if self._force or not self._session.dirty:
-            event.accept()
-            return
+            return True
         box = QMessageBox(self)
         box.setIcon(QMessageBox.Icon.Question)
         box.setWindowTitle(t("relview.title"))
@@ -1240,8 +1240,13 @@ class RelationshipDialog(QDialog):
         box.exec()
         clicked = box.clickedButton()
         if clicked is btn_apply:
-            event.accept() if self._apply() else event.ignore()
-        elif clicked is btn_discard:
-            event.accept()
-        else:
+            return self._apply()
+        return clicked is btn_discard
+
+    def closeEvent(self, event):
+        if not self._confirm_close():
             event.ignore()
+            return
+        # 親の closeEvent を必ず呼ぶ。QDialog はここで reject() し、finished を出す
+        # （メイン画面が「閉じた」ことを知る手がかり。呼ばないと、削除済みのウィンドウを参照し続ける）
+        super().closeEvent(event)

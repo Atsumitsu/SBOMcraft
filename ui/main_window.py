@@ -1382,6 +1382,7 @@ class MainWindow(QMainWindow):
                                  parent=None)             # 独立ウィンドウ（比較ウィンドウと同じ）
         self._rel_dialog = dlg
         dlg.finished.connect(lambda _code=0, d=dlg: self._forget_rel_dialog(d))
+        dlg.destroyed.connect(lambda *_, d=dlg: self._forget_rel_dialog(d))      # 保険: 破棄されたら必ず忘れる
         dlg.show()
 
     def _forget_rel_dialog(self, dlg):

@@ -618,17 +618,8 @@ class ApplyTest(DialogBase):
     def test_close_with_pending_changes_asks(self):
         self.dlg._perform_drop([self.node("A", "D")], self.node("A", "B"), False)
 
-        class Ev:
-            accepted = None
-
-            def accept(self):
-                self.accepted = True
-
-            def ignore(self):
-                self.accepted = False
-
-        def run(choice_text):
-            """QMessageBox を差し替えて、押されたボタンを指定する"""
+        def choose(choice_text):
+            """QMessageBox を差し替えて、押されたボタンを指定し、_confirm_close の結果を返す"""
             box_cls = mock.MagicMock()
             inst = box_cls.return_value
             buttons = {}
@@ -639,14 +630,39 @@ class ApplyTest(DialogBase):
 
             inst.addButton.side_effect = add_button
             inst.clickedButton.side_effect = lambda: buttons.get(choice_text)
-            ev = Ev()
             with mock.patch("ui.relationship_dialog.QMessageBox", box_cls):
-                self.dlg.closeEvent(ev)
-            return ev.accepted
+                return self.dlg._confirm_close()
 
-        self.assertFalse(run("キャンセル"))
+        self.assertFalse(choose("キャンセル"))
         self.assertTrue(self.sess().dirty)
-        self.assertTrue(run("破棄して閉じる"))
+        self.assertTrue(choose("破棄して閉じる"))
+
+    def test_finished_is_emitted_when_closed(self):
+        """閉じたことをメイン画面が知るための finished が出ること（出ないと、2 回目に開けなくなる）"""
+        got = []
+        self.dlg.finished.connect(lambda *_: got.append(1))
+        self.dlg.show()
+        pump()
+        self.dlg.close()
+        self.assertEqual(got, [1])
+
+    def test_finished_is_emitted_after_discarding_changes(self):
+        got = []
+        self.dlg.finished.connect(lambda *_: got.append(1))
+        self.dlg.show()
+        self.dlg._perform_drop([self.node("A", "D")], self.node("A", "B"), False)
+        with mock.patch.object(RelationshipDialog, "_confirm_close", return_value=True):
+            self.dlg.close()
+        self.assertEqual(got, [1])
+
+    def test_close_is_cancelled_without_finished(self):
+        got = []
+        self.dlg.finished.connect(lambda *_: got.append(1))
+        self.dlg.show()
+        with mock.patch.object(RelationshipDialog, "_confirm_close", return_value=False):
+            self.assertFalse(self.dlg.close())
+        self.assertEqual(got, [])
+        self.assertTrue(self.dlg.isVisible())
 
 
 # ---------------------------------------------------------------------------
