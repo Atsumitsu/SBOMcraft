@@ -1,12 +1,12 @@
 {
-  "documentNamespace": "http://spdx.org/spdxdocs/SBOMcraft-0.7.6.0-31fe52b4-7ebe-437a-be13-a0c77c9f9566",
+  "documentNamespace": "http://spdx.org/spdxdocs/SBOMcraft-0.7.7.0-a3722c75-fdbb-4e65-a526-0332ef0b9fa9",
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "SBOMcraft",
   "comment": "Data Confidentiality: TLP:CLEAR | Type: Deployed | Generation Context: Deployed",
   "creationInfo": {
-    "created": "2026-11-28T06:14:09Z",
+    "created": "2026-11-30T13:33:02Z",
     "creators": [
       "Person: XZ Manj",
       "Tool: py-sbom-mini-1.1.0"
@@ -16,7 +16,7 @@
     {
       "name": "SBOMcraft",
       "SPDXID": "SPDXRef-RootPackage",
-      "versionInfo": "0.7.6.0",
+      "versionInfo": "0.7.7.0",
       "supplier": "Person: XZ Manj",
       "downloadLocation": "https://github.com/Atsumitsu/SBOMcraft",
       "filesAnalyzed": false,
@@ -28,40 +28,14 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "4ba0e983a6dd661d18507123b3a9a9c80bcd02d97d3eb27abd7bb0575ec9b433"
+          "checksumValue": "b9304724fa180493dd7594b68e332fe717ff4486063a907bd1e9e766bb628bd5"
         }
       ],
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:generic/SBOMcraft@0.7.6.0"
-        }
-      ]
-    },
-    {
-      "name": "cyclonedx-python-lib",
-      "SPDXID": "SPDXRef-Package-cyclonedx-python-lib",
-      "versionInfo": "11.12.0",
-      "supplier": "Organization: Paul Horton",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "Apache-2.0",
-      "licenseDeclared": "Apache-2.0",
-      "copyrightText": "Copyright (c) OWASP Foundation. All Rights Reserved.",
-      "summary": "Python library for CycloneDX",
-      "homepage": "https://github.com/CycloneDX/cyclonedx-python-lib/#readme",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:pypi/cyclonedx-python-lib@11.12.0"
-        }
-      ],
-      "checksums": [
-        {
-          "algorithm": "SHA256",
-          "checksumValue": "3c8030e8dfa0b1df3c9e7153c4eb01e57c65f0793f276bfee79633f1d0c4ace1"
+          "referenceLocator": "pkg:generic/SBOMcraft@0.7.7.0"
         }
       ]
     },
@@ -88,32 +62,6 @@
         {
           "algorithm": "SHA256",
           "checksumValue": "453eff898da8fdba4c01a0c3152892e3353d0bbf20c68e4a1b4d08b6d3886b22"
-        }
-      ]
-    },
-    {
-      "name": "openpyxl",
-      "SPDXID": "SPDXRef-Package-openpyxl",
-      "versionInfo": "3.1.5",
-      "supplier": "Organization: See AUTHORS",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "MIT",
-      "licenseDeclared": "MIT",
-      "copyrightText": "Copyright (c) See AUTHORS",
-      "summary": "A Python library to read/write Excel 2010 xlsx/xlsm files",
-      "homepage": "https://openpyxl.readthedocs.io",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:pypi/openpyxl@3.1.5"
-        }
-      ],
-      "checksums": [
-        {
-          "algorithm": "SHA256",
-          "checksumValue": "216b3b8fc441713d39f2b621dbba340dd3b00e35fa226cb71fdcc4e45ff063f3"
         }
       ]
     },
@@ -170,80 +118,54 @@
       ]
     },
     {
-      "name": "license-expression",
-      "SPDXID": "SPDXRef-Package-license-expression",
-      "versionInfo": "30.4.4",
-      "supplier": "Organization: nexB. Inc. and others",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "Apache-2.0",
-      "licenseDeclared": "Apache-2.0",
-      "copyrightText": "Copyright (c) nexB. Inc. and others",
-      "summary": "license-expression is a comprehensive utility library to parse, compare, simplify and normalize license expressions (such as SPDX license expressions) using boolean logic.",
-      "homepage": "https://github.com/aboutcode-org/license-expression",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:pypi/license-expression@30.4.4"
-        }
-      ],
-      "checksums": [
-        {
-          "algorithm": "SHA256",
-          "checksumValue": "1b6e0530187ebbbce5db39f96be77e7f8c48c4ea95a7362aeec33854dae8b98e"
-        }
-      ]
-    },
-    {
-      "name": "py-serializable",
-      "SPDXID": "SPDXRef-Package-py-serializable",
-      "versionInfo": "2.1.0",
+      "name": "cyclonedx-python-lib",
+      "SPDXID": "SPDXRef-Package-cyclonedx-python-lib",
+      "versionInfo": "11.12.0",
       "supplier": "Organization: Paul Horton",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseConcluded": "Apache-2.0",
       "licenseDeclared": "Apache-2.0",
-      "copyrightText": "Copyright (c) Paul Horton 2022. All Rights Reserved.",
-      "summary": "Library for serializing and deserializing Python Objects to and from JSON and XML.",
-      "homepage": "https://github.com/madpah/serializable#readme",
+      "copyrightText": "Copyright (c) OWASP Foundation. All Rights Reserved.",
+      "summary": "Python library for CycloneDX",
+      "homepage": "https://github.com/CycloneDX/cyclonedx-python-lib/#readme",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:pypi/py-serializable@2.1.0"
+          "referenceLocator": "pkg:pypi/cyclonedx-python-lib@11.12.0"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "addc499cdfde40cfa4b5b3feab3e6e17ce15811b3a9cfe2c2821b18e90ebf6f1"
+          "checksumValue": "3c8030e8dfa0b1df3c9e7153c4eb01e57c65f0793f276bfee79633f1d0c4ace1"
         }
       ]
     },
     {
-      "name": "sortedcontainers",
-      "SPDXID": "SPDXRef-Package-sortedcontainers",
-      "versionInfo": "2.4.0",
-      "supplier": "Organization: Grant Jenks",
+      "name": "openpyxl",
+      "SPDXID": "SPDXRef-Package-openpyxl",
+      "versionInfo": "3.1.5",
+      "supplier": "Organization: See AUTHORS",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
-      "licenseConcluded": "Apache-2.0",
-      "licenseDeclared": "Apache-2.0",
-      "copyrightText": "Copyright 2014-2019 Grant Jenks",
-      "summary": "Sorted Containers -- Sorted List, Sorted Dict, Sorted Set",
-      "homepage": "http://www.grantjenks.com/docs/sortedcontainers/",
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Copyright (c) See AUTHORS",
+      "summary": "A Python library to read/write Excel 2010 xlsx/xlsm files",
+      "homepage": "https://openpyxl.readthedocs.io",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:pypi/sortedcontainers@2.4.0"
+          "referenceLocator": "pkg:pypi/openpyxl@3.1.5"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "4d8e5c59ce547431fc022b58a9a1a43142b920251397667467e280b6d5fd4e66"
+          "checksumValue": "216b3b8fc441713d39f2b621dbba340dd3b00e35fa226cb71fdcc4e45ff063f3"
         }
       ]
     },
@@ -352,6 +274,84 @@
       ]
     },
     {
+      "name": "license-expression",
+      "SPDXID": "SPDXRef-Package-license-expression",
+      "versionInfo": "30.4.4",
+      "supplier": "Organization: nexB. Inc. and others",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "Copyright (c) nexB. Inc. and others",
+      "summary": "license-expression is a comprehensive utility library to parse, compare, simplify and normalize license expressions (such as SPDX license expressions) using boolean logic.",
+      "homepage": "https://github.com/aboutcode-org/license-expression",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/license-expression@30.4.4"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1b6e0530187ebbbce5db39f96be77e7f8c48c4ea95a7362aeec33854dae8b98e"
+        }
+      ]
+    },
+    {
+      "name": "py-serializable",
+      "SPDXID": "SPDXRef-Package-py-serializable",
+      "versionInfo": "2.1.0",
+      "supplier": "Organization: Paul Horton",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "Copyright (c) Paul Horton 2022. All Rights Reserved.",
+      "summary": "Library for serializing and deserializing Python Objects to and from JSON and XML.",
+      "homepage": "https://github.com/madpah/serializable#readme",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/py-serializable@2.1.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "addc499cdfde40cfa4b5b3feab3e6e17ce15811b3a9cfe2c2821b18e90ebf6f1"
+        }
+      ]
+    },
+    {
+      "name": "sortedcontainers",
+      "SPDXID": "SPDXRef-Package-sortedcontainers",
+      "versionInfo": "2.4.0",
+      "supplier": "Organization: Grant Jenks",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "Copyright 2014-2019 Grant Jenks",
+      "summary": "Sorted Containers -- Sorted List, Sorted Dict, Sorted Set",
+      "homepage": "http://www.grantjenks.com/docs/sortedcontainers/",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/sortedcontainers@2.4.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4d8e5c59ce547431fc022b58a9a1a43142b920251397667467e280b6d5fd4e66"
+        }
+      ]
+    },
+    {
       "name": "et_xmlfile",
       "SPDXID": "SPDXRef-Package-et-xmlfile",
       "versionInfo": "2.0.0",
@@ -374,6 +374,32 @@
         {
           "algorithm": "SHA256",
           "checksumValue": "3d9bd234d7d32f64c3cb2c69651bca279929c3ddab02515ef862bfb7e52f220b"
+        }
+      ]
+    },
+    {
+      "name": "shiboken6",
+      "SPDXID": "SPDXRef-Package-shiboken6",
+      "versionInfo": "6.12.0",
+      "supplier": "Organization: Qt for Python Team",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "LGPL-3.0-only",
+      "licenseDeclared": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+      "copyrightText": "Copyright (c) Qt for Python Team",
+      "summary": "Python/C++ bindings helper module",
+      "homepage": "https://pyside.org",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/shiboken6@6.12.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6294a37825eb2cb5b3eee91546c735fc1790f3da04cefcac945f495221c0b656"
         }
       ]
     },
@@ -428,32 +454,6 @@
           "checksumValue": "f494c4996d3db354933ac0f6bb4ac38d3323ec685a6a3369cf1fabff330ac97b"
         }
       ]
-    },
-    {
-      "name": "shiboken6",
-      "SPDXID": "SPDXRef-Package-shiboken6",
-      "versionInfo": "6.12.0",
-      "supplier": "Organization: Qt for Python Team",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "LGPL-3.0-only",
-      "licenseDeclared": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
-      "copyrightText": "Copyright (c) Qt for Python Team",
-      "summary": "Python/C++ bindings helper module",
-      "homepage": "https://pyside.org",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:pypi/shiboken6@6.12.0"
-        }
-      ],
-      "checksums": [
-        {
-          "algorithm": "SHA256",
-          "checksumValue": "6294a37825eb2cb5b3eee91546c735fc1790f3da04cefcac945f495221c0b656"
-        }
-      ]
     }
   ],
   "relationships": [
@@ -488,26 +488,6 @@
       "relatedSpdxElement": "SPDXRef-Package-packageurl-python"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cyclonedx-python-lib",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-license-expression"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-cyclonedx-python-lib",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-packageurl-python"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-cyclonedx-python-lib",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-py-serializable"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-cyclonedx-python-lib",
-      "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-sortedcontainers"
-    },
-    {
       "spdxElementId": "SPDXRef-Package-PySide6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-PySide6-Addons"
@@ -528,14 +508,24 @@
       "relatedSpdxElement": "SPDXRef-Package-PySide6-WebEngine"
     },
     {
-      "spdxElementId": "SPDXRef-Package-license-expression",
+      "spdxElementId": "SPDXRef-Package-cyclonedx-python-lib",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-boolean.py"
+      "relatedSpdxElement": "SPDXRef-Package-license-expression"
     },
     {
-      "spdxElementId": "SPDXRef-Package-py-serializable",
+      "spdxElementId": "SPDXRef-Package-cyclonedx-python-lib",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-defusedxml"
+      "relatedSpdxElement": "SPDXRef-Package-packageurl-python"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cyclonedx-python-lib",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-py-serializable"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cyclonedx-python-lib",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-sortedcontainers"
     },
     {
       "spdxElementId": "SPDXRef-Package-PySide6-Addons",
@@ -558,9 +548,14 @@
       "relatedSpdxElement": "SPDXRef-Package-PySide6-Addons"
     },
     {
-      "spdxElementId": "SPDXRef-RootPackage",
+      "spdxElementId": "SPDXRef-Package-license-expression",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-et-xmlfile"
+      "relatedSpdxElement": "SPDXRef-Package-boolean.py"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-py-serializable",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-defusedxml"
     }
   ],
   "hasExtractedLicensingInfos": [
