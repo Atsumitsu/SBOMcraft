@@ -85,7 +85,7 @@ The display language is automatically selected based on the Windows display lang
 
 For details, see `excel_integration_guide.md`.
 
-### Editing Relationships
+### Editing Relationships (PoC)
 
 - Relationships are displayed in a parent-to-child tree structure based on packages, and can be reassigned via drag-and-drop.
 - Drag an item to move it; hold the Ctrl key while dragging to copy it. If an item cannot be dropped in a specific location, it will be highlighted with a red border, accompanied by an explanation.
