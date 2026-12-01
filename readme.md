@@ -4,14 +4,14 @@
 
 SBOMcraft is a lightweight Windows desktop application for viewing, editing, validating, comparing, and converting Software Bill of Materials (SBOM) documents.
 
-It supports SPDX 2.3 JSON import/export and provides experimental SPDX 3.1 JSON-LD generation. SBOMcraft also includes validation features based on NTIA minimum elements and CISA's 2026 minimum SBOM requirements.
+It supports SPDX 2.3 JSON import/export and provides experimental SPDX 3.0.1 JSON-LD generation. SBOMcraft also includes validation features based on NTIA minimum elements and CISA's 2026 minimum SBOM requirements.
 
 ## Features
 
 - Fast SPDX 2.3 JSON parsing and visualization
 - Tree view of relationships and drag-and-drop editing
 - SPDX 2.3 JSON editing
-- Experimental SPDX 3.1 JSON-LD export
+- Experimental SPDX 3.0.1 JSON-LD export
 - NTIA minimum elements validation
 - CISA 2026 minimum requirements validation
 - SPDX license verification
@@ -35,7 +35,7 @@ The display language is automatically selected based on the Windows display lang
 ### Output
 
 - SPDX 2.3 JSON
-- SPDX 3.1 JSON-LD (experimental)
+- SPDX 3.0.1 JSON-LD (experimental)
 
 ## Main Functions
 
@@ -64,9 +64,9 @@ The display language is automatically selected based on the Windows display lang
 >
 > For validation details, see `VALIDATION_RULE_CISA2026.md`.
 
-### SPDX 3.1 JSON-LD Conversion
+### SPDX 3.0.1 JSON-LD Conversion
 
-- Convert SPDX 2.3 JSON documents into SPDX 3.1 JSON-LD format.
+- Convert SPDX 2.3 JSON documents into SPDX 3.0.1 JSON-LD format.
 - This feature is currently experimental and supports a limited set of fields.
 
 ### License Verification

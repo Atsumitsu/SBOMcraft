@@ -4,13 +4,13 @@
 
 SBOMcraft は、SBOM（Software Bill of Materials）の閲覧、編集、検証、比較、および変換を行う Windows 向けの軽量デスクトップアプリケーションです。
 
-SPDX 2.3 JSON の読み書きに対応し、SPDX 3.1 JSON-LD への変換機能を備えています。また、NTIA および CISA の SBOM 要件に基づく検証機能を提供します。
+SPDX 2.3 JSON の読み書きに対応し、SPDX 3.0.1 JSON-LD への変換機能を備えています。また、NTIA および CISA の SBOM 要件に基づく検証機能を提供します。
 
 ## 主な特徴
 
 - SPDX 2.3 JSON の高速表示・編集
 - Relationship（依存関係）のツリー表示とドラッグ＆ドロップ編集
-- SPDX 3.1 JSON-LD への変換
+- SPDX 3.0.1 JSON-LD への変換
 - NTIA / CISA 2026 最小要件チェック
 - SPDX License 情報の検証
 - Excel を利用した SBOM 編集
@@ -30,7 +30,7 @@ SBOMcraft は日本語および英語のユーザーインターフェースに�
 
 ### 出力
 - SPDX 2.3 JSON
-- SPDX 3.1 JSON-LD（試験実装）
+- SPDX 3.0.1 JSON-LD（試験実装）
 
 ## 主な機能
 
@@ -57,9 +57,9 @@ SBOMcraft は日本語および英語のユーザーインターフェースに�
 > 本機能は SBOMcraft 独自実装の検証エンジンによるものであり、CISA の公式検証ツールではありません。
 > チェック仕様の詳細は `VALIDATION_RULE_CISA2026.md` を参照してください。
 
-### SPDX 3.1 JSON-LD 変換
+### SPDX 3.0.1 JSON-LD 変換
 
-- SPDX 2.3 JSON から SPDX 3.1 JSON-LD への変換機能を提供します。
+- SPDX 2.3 JSON から SPDX 3.0.1 JSON-LD への変換機能を提供します。
 - 現在は試験的機能であり、一部項目のみ対応しています。
 
 ### ライセンス検証
