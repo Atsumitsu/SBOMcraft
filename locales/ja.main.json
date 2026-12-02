@@ -151,5 +151,23 @@
   "spdx3.created": "作成日時 *:",
   "spdx3.sbom_type": "SBOM タイプ (sbomType) *:",
   "spdx3.data_license": "データライセンス:",
-  "spdx3.comment": "コメント / 備考:"
+  "spdx3.comment": "コメント / 備考:",
+  "spdx3.created_now": "現在の日時（出力時刻）を使う",
+  "spdx3.document_id": "文書 ID:",
+  "spdx3.namespace_generated": "（出力時に生成します）",
+  "spdx3.warn_creator_unknown": "CISA 2026: SBOM の作成者は、特定できる Person または Organization である必要があります。",
+  "spdx3.sbom_type.analyzed.tip": "ビルド後の成果物を解析して作成した SBOM。",
+  "spdx3.sbom_type.build.tip": "ビルドの過程で作成した SBOM。",
+  "spdx3.sbom_type.deployed.tip": "システムに配置されているソフトウェアの一覧。",
+  "spdx3.sbom_type.design.tip": "計画段階のソフトウェア。まだ存在しない構成要素を含むことがある。",
+  "spdx3.sbom_type.runtime.tip": "実行中のシステムを計測して作成した SBOM。",
+  "spdx3.sbom_type.source.tip": "ビルド前のソースファイルから作成した SBOM。",
+  "main.log.spdx3_report": "SPDX 3.0.1 に変換しました: Package {packages} / Relationship {relationships} / ライセンス関係 {license_relationships} / カスタムライセンス {custom_licenses} / Agent {agents}",
+  "main.log.spdx3_document_id": "文書 ID: {id}",
+  "main.log.spdx3_unexported_props": "3.0.1 に出力しなかった Package のプロパティ: {items}",
+  "main.log.spdx3_unexported_refs": "3.0.1 に出力しなかった externalRefs の種別: {items}",
+  "main.log.spdx3_unexported_nodes": "3.0.1 に出力しなかったノード: {items}",
+  "main.log.spdx3_warnings": "変換時の警告が {n} 件あります:",
+  "main.log.spdx3_more": "（ほか {n} 件）"
 }
+

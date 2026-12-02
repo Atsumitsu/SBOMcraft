@@ -151,5 +151,23 @@
   "spdx3.created": "Created Date *:",
   "spdx3.sbom_type": "SBOM Type (sbomType) *:",
   "spdx3.data_license": "Data License:",
-  "spdx3.comment": "Comment / Note:"
+  "spdx3.comment": "Comment / Note:",
+  "spdx3.created_now": "Use the current date/time (export time)",
+  "spdx3.document_id": "Document ID:",
+  "spdx3.namespace_generated": "(generated at export)",
+  "spdx3.warn_creator_unknown": "CISA 2026: the SBOM author must be an identified Person or Organization.",
+  "spdx3.sbom_type.analyzed.tip": "Created by analyzing the built artifacts, after the build.",
+  "spdx3.sbom_type.build.tip": "Created as part of the build process.",
+  "spdx3.sbom_type.deployed.tip": "Inventory of the software present on a system.",
+  "spdx3.sbom_type.design.tip": "Planned software; some components may not exist yet.",
+  "spdx3.sbom_type.runtime.tip": "Captured by instrumenting the running system.",
+  "spdx3.sbom_type.source.tip": "Created from the source files, before the build.",
+  "main.log.spdx3_report": "Converted to SPDX 3.0.1: Package {packages} / Relationship {relationships} / license relationships {license_relationships} / custom licenses {custom_licenses} / Agent {agents}",
+  "main.log.spdx3_document_id": "Document ID: {id}",
+  "main.log.spdx3_unexported_props": "Package properties not written to 3.0.1: {items}",
+  "main.log.spdx3_unexported_refs": "externalRefs types not written to 3.0.1: {items}",
+  "main.log.spdx3_unexported_nodes": "Nodes not written to 3.0.1: {items}",
+  "main.log.spdx3_warnings": "{n} warning(s) during conversion:",
+  "main.log.spdx3_more": " (and {n} more)"
 }
+

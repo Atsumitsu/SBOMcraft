@@ -560,8 +560,11 @@ class MainWindow(QMainWindow):
             "creator": creators[0] if creators else "",
             "created": creation_info.get("created", ""),
             "comment": root_props.get("comment", "") or creation_info.get("comment", ""),
-            "sbom_type": root_props.get("sbomType", ["analyzed"])[0] if isinstance(root_props.get("sbomType"), list) else root_props.get("sbomType", "analyzed"),
-            "data_license": root_props.get("dataLicense", "CC0-1.0")
+            # 2.3 には sbomType が無い。空にしておくと、ダイアログが Generation Context（コメント）から決める
+            # （"analyzed" を入れると、コメントからの判定が常に上書きされてしまう）
+            "sbom_type": self._existing_sbom_type(root_props),
+            "data_license": root_props.get("dataLicense", "CC0-1.0"),
+            "document_namespace": root_props.get("documentNamespace", ""),
         }
 
         dialog = Spdx3ExportDialog(existing_meta=existing_meta, parent=self)
@@ -580,12 +583,57 @@ class MainWindow(QMainWindow):
 
             if file_path:
                 try:
-                    convert_node_to_spdx3(self.current_root_node, file_path, meta_data=meta_data)
+                    report = convert_node_to_spdx3(self.current_root_node, file_path, meta_data=meta_data)
                     self._log("success", "main.log.spdx3_done", path=file_path)
+                    self._log_spdx3_report(report)
                     QMessageBox.information(self, t("main.dlg.success"), t("main.dlg.spdx3_done", path=file_path))
                 except Exception as e:
                     self._log("error", "main.log.spdx3_failed", error=str(e))
                     QMessageBox.critical(self, t("main.dlg.error"), t("main.dlg.spdx3_failed", error=str(e)))
+
+    @staticmethod
+    def _existing_sbom_type(root_props: dict) -> str:
+        """元のデータに sbomType があればその値、無ければ空文字（2.3 には無いのが普通）"""
+        value = root_props.get("sbomType", "")
+        if isinstance(value, list):
+            value = value[0] if value else ""
+        return value if isinstance(value, str) else ""
+
+    @staticmethod
+    def _top_items(counts: dict, limit: int = 5) -> str:
+        """{名前: 件数} を、件数の多い順に「名前×件数」で並べる。limit を超えた分は件数だけ示す"""
+        ranked = sorted(counts.items(), key=lambda kv: (-kv[1], str(kv[0])))
+        text = ", ".join(f"{name}×{n}" for name, n in ranked[:limit])
+        if len(ranked) > limit:
+            text += t("main.log.spdx3_more", n=len(ranked) - limit)
+        return text
+
+    def _log_spdx3_report(self, report, max_warnings: int = 10):
+        """convert_node_to_spdx3() の変換レポート（dict）を、ログ欄に要約して出す"""
+        if not isinstance(report, dict):          # 旧版の戻り値（True など）でも落とさない
+            return
+        self._log("info", "main.log.spdx3_report",
+                  packages=report.get("packages", 0), relationships=report.get("relationships", 0),
+                  license_relationships=report.get("license_relationships", 0),
+                  custom_licenses=report.get("custom_licenses", 0), agents=report.get("agents", 0))
+        if report.get("document_id"):
+            self._log_html("muted", html.escape(t("main.log.spdx3_document_id", id=report["document_id"])))
+
+        for key, label_key in (("unexported_properties", "main.log.spdx3_unexported_props"),
+                               ("unexported_external_refs", "main.log.spdx3_unexported_refs"),
+                               ("unexported_nodes", "main.log.spdx3_unexported_nodes")):
+            counts = report.get(key) or {}
+            if counts:
+                self._log_html("warn", html.escape(t(label_key, items=self._top_items(counts))))
+
+        warnings = report.get("warnings") or []
+        if warnings:
+            self._log("warn", "main.log.spdx3_warnings", n=len(warnings))
+            for msg in warnings[:max_warnings]:
+                self.compliance_report.append(f"&nbsp;&nbsp;・{html.escape(str(msg))}")
+            if len(warnings) > max_warnings:
+                self.compliance_report.append(
+                    "&nbsp;&nbsp;" + html.escape(t("main.log.spdx3_more", n=len(warnings) - max_warnings)))
 
     # ------------------------------------------------------------------
     # ウィンドウ状態・各種ダイアログ
@@ -1767,4 +1815,5 @@ class MainWindow(QMainWindow):
                     self._apply_node_appearance(item, node)
                 if item.rowCount():
                     stack.append(item)
+
 
