@@ -8,6 +8,17 @@ SBOMcraft のすべての重要な変更はこのファイルに記録されま�
 ## [Unreleased]
 
 ---
+## [v0.7.8.0] - 2026-12-04
+### 追加 (Added)
+* **CISA 2026 検証: ハッシュのアルゴリズム欠落をエラーに**
+  * `checksums` の `algorithm` が空・未指定・`NOASSERTION` 等の場合に `ERR_CISA_HASH_ALGORITHM_MISSING`（Error）を報告
+* **SPDX 3.0.1 変換の改善**
+  * 試験的機能であることは変わりません
+  * 変換ロジックを大きく見直し。spdx3-validate,check-jsonschema で検証済
+  * 変換手順をspdx3_conversion_guide.mdに整理
+  * 変換結果（出力しなかった情報・警告）をログ欄に要約表示
+  * 変換ダイアログで、作成者名に `NOASSERTION` / `NONE` を指定できないようにした
+---
 ## [v0.7.7.0] - 2026-12-01
 
 ### 追加 (Added)

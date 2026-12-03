@@ -53,6 +53,8 @@
   "validation.issue.WRN_CISA_HASH_MISSING.fix": "checksums フィールドを追加してください。",
   "validation.issue.ERR_CISA_WEAK_HASH_ALGORITHM.msg": "非推奨のハッシュアルゴリズムが使用されています。",
   "validation.issue.ERR_CISA_WEAK_HASH_ALGORITHM.fix": "SHA256, SHA512 等のハッシュ値を設定してください。",
+  "validation.issue.ERR_CISA_HASH_ALGORITHM_MISSING.msg": "ハッシュ値のアルゴリズム (algorithm) が未指定です。",
+  "validation.issue.ERR_CISA_HASH_ALGORITHM_MISSING.fix": "checksums の各要素に、SHA256 などの algorithm を指定してください。",
   "validation.issue.WRN_CISA_LICENSE_MISSING.msg": "ライセンス情報 (License) 未明記",
   "validation.issue.WRN_CISA_LICENSE_MISSING.fix": "明確なライセンス識別子を設定してください。",
 
@@ -63,3 +65,4 @@
   "validation.badge.more": "（他 {n} 件）",
   "validation.badge.warning_only": "警告あり"
 }
+

@@ -89,6 +89,29 @@ class ValidateTest(unittest.TestCase):
             {"algorithm": "SHA256", "checksumValue": "ab" * 32}])]))
         self.assertTrue(r["passed"])
 
+    def test_empty_hash_algorithm_is_error(self):
+        for algo in ("", None, "NOASSERTION"):
+            chk = {"algorithm": algo, "checksumValue": "ab" * 32}
+            if algo is None:
+                del chk["algorithm"]
+            r = v.validate_sbom(good_doc(packages=[good_pkg(checksums=[chk])]))
+            self.assertFalse(r["passed"], algo)
+            errs = codes(r["error_packages"][0]["errors"])
+            self.assertIn("ERR_CISA_HASH_ALGORITHM_MISSING", errs)
+            self.assertNotIn("ERR_CISA_WEAK_HASH_ALGORITHM", errs)           # 弱いハッシュ扱いにしない
+            self.assertNotIn("WRN_CISA_HASH_MISSING", codes(r["error_packages"][0]["warnings"]))   # 二重に指摘しない
+
+    def test_empty_algorithm_entry_is_error_even_with_valid_hash(self):
+        ok = {"algorithm": "SHA256", "checksumValue": "ab" * 32}
+        bad = {"algorithm": "", "checksumValue": "cd" * 32}
+        r = v.validate_sbom(good_doc(packages=[good_pkg(checksums=[ok, bad])]))
+        self.assertFalse(r["passed"])
+        self.assertEqual(codes(r["error_packages"][0]["errors"]), ["ERR_CISA_HASH_ALGORITHM_MISSING"])
+
+    def test_ntia_profile_does_not_check_hash_algorithm(self):
+        bad = {"algorithm": "", "checksumValue": "ab" * 32}
+        self.assertTrue(v.validate_sbom(good_doc(packages=[good_pkg(checksums=[bad])]), profile="NTIA")["passed"])
+
     def test_warnings_do_not_fail(self):
         p = good_pkg(licenseConcluded="NOASSERTION")
         del p["checksums"], p["externalRefs"]
@@ -156,3 +179,4 @@ class LanguageAndReportTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

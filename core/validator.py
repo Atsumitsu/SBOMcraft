@@ -36,6 +36,7 @@ ISSUE_CODES = (
     "ERR_CISA_TIMESTAMP_MISSING", "WRN_CISA_CONTEXT_MISSING", "ERR_CISA_RELATION_EMPTY",
     "ERR_NTIA_NAME_MISSING", "ERR_NTIA_VERSION_MISSING", "ERR_NTIA_PROVIDER_MISSING",
     "WRN_CISA_IDENTIFIER_MISSING", "WRN_CISA_HASH_MISSING", "ERR_CISA_WEAK_HASH_ALGORITHM",
+    "ERR_CISA_HASH_ALGORITHM_MISSING",
     "WRN_CISA_LICENSE_MISSING",
 )
 
@@ -173,9 +174,14 @@ def validate_sbom(data: Optional[Dict[str, Any]], profile: str = "CISA2026",
             if not any(r.get("referenceType") in ("purl", "cpe22Type", "cpe23Type") for r in ext_refs):
                 warns.append(issue("WRN_CISA_IDENTIFIER_MISSING"))
 
-            has_valid_hash = has_strong_hash = False
+            has_valid_hash = has_strong_hash = missing_algo = False
             for chk in (pkg.get("checksums") or []):
                 if not isinstance(chk, dict):
+                    continue
+                # algorithm は SPDX 2.3 で必須。空・NOASSERTION などの要素は SBOM として誤りなので Error にする。
+                # 何のアルゴリズムか分からないハッシュは、有効なハッシュとしても数えない
+                if _is_unknown_value(chk.get("algorithm")):
+                    missing_algo = True
                     continue
                 val = _s(chk.get("checksumValue")).strip().lower()
                 algo = _s(chk.get("algorithm")).strip().lower()
@@ -183,8 +189,11 @@ def validate_sbom(data: Optional[Dict[str, Any]], profile: str = "CISA2026",
                     has_valid_hash = True
                     if algo not in WEAK_HASH_ALGORITHMS:
                         has_strong_hash = True
+            if missing_algo:
+                errs.append(issue("ERR_CISA_HASH_ALGORITHM_MISSING"))
             if not has_valid_hash:
-                warns.append(issue("WRN_CISA_HASH_MISSING"))
+                if not missing_algo:                 # アルゴリズム欠落は上で Error にしている（二重に指摘しない）
+                    warns.append(issue("WRN_CISA_HASH_MISSING"))
             elif not has_strong_hash:
                 errs.append(issue("ERR_CISA_WEAK_HASH_ALGORITHM"))
 

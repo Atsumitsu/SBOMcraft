@@ -69,6 +69,8 @@ The display language is automatically selected based on the Windows display lang
 - Convert SPDX 2.3 JSON documents into SPDX 3.0.1 JSON-LD format.
 - This feature is currently experimental and supports a limited set of fields.
 
+For details, see spdx3_conversion_guide.md.
+
 ### License Verification
 
 - Retrieve SPDX License information.

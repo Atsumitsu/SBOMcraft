@@ -53,6 +53,8 @@
   "validation.issue.WRN_CISA_HASH_MISSING.fix": "Add the checksums field.",
   "validation.issue.ERR_CISA_WEAK_HASH_ALGORITHM.msg": "A deprecated hash algorithm is used.",
   "validation.issue.ERR_CISA_WEAK_HASH_ALGORITHM.fix": "Provide a hash such as SHA256 or SHA512.",
+  "validation.issue.ERR_CISA_HASH_ALGORITHM_MISSING.msg": "The hash algorithm is not specified.",
+  "validation.issue.ERR_CISA_HASH_ALGORITHM_MISSING.fix": "Specify an algorithm such as SHA256 for every entry in checksums.",
   "validation.issue.WRN_CISA_LICENSE_MISSING.msg": "License information is not stated",
   "validation.issue.WRN_CISA_LICENSE_MISSING.fix": "Set a clear license identifier.",
 
@@ -63,3 +65,4 @@
   "validation.badge.more": " (+{n} more)",
   "validation.badge.warning_only": "Has warnings"
 }
+

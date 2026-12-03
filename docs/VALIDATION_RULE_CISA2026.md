@@ -89,6 +89,7 @@
 | --- | --- | --- | --- |
 | **E. ソフトウェア識別子 (Identifiers)**<br> | **Warning**<br> | 各パッケージ内の `externalRefs` を走査し、`referenceType` に `purl` または `cpe22Type` / `cpe23Type` の定義が1件も含まれていない場合。 | `WRN_CISA_IDENTIFIER_MISSING`<br><br>識別子(purl/CPE)欠落 |
 | **F. ハッシュ値・アルゴリズム (Hashes & Algorithm)**<br> | **Warning**<br> | `checksums` 配列が存在しない、空、または要素内のハッシュ値・判定結果が `NOASSERTION` / `NONE` の場合。メタパッケージ等の影響を考慮し **Warning（適合パス）** と判定。 | `WRN_CISA_HASH_MISSING`<br><br>Hash/アルゴリズム未記載 |
+| **F-2. ハッシュのアルゴリズム (Hash Algorithm)**<br> | **Error**<br> | `checksums` の要素に `algorithm` が存在しない、空、または `NOASSERTION` / `NONE` / `unknown` の場合。`algorithm` は SPDX 2.3 の必須項目であり、SBOM として誤りのため **Error** と判定。アルゴリズムが不明な要素は、有効なハッシュとして数えない（このため `WRN_CISA_HASH_MISSING` や `ERR_CISA_WEAK_HASH_ALGORITHM` は重ねて報告しない）。 | `ERR_CISA_HASH_ALGORITHM_MISSING`<br><br>ハッシュ値のアルゴリズム (algorithm) が未指定です。 |
 | **G. ライセンス情報 (License)**<br> | **Warning**<br> | `licenseConcluded` および `licenseDeclared` の双方が `NOASSERTION` / `NONE` / 不在の場合。**Warning（適合パス）** と判定。 | `WRN_CISA_LICENSE_MISSING`<br><br>License未明記(NOASSERTION) |
 
 ---
