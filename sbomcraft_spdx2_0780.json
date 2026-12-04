@@ -1,12 +1,12 @@
 {
-  "documentNamespace": "http://spdx.org/spdxdocs/SBOMcraft-0.7.8.0-0f9becd2-68e0-4974-9096-5e1da277e845",
+  "documentNamespace": "http://spdx.org/spdxdocs/SBOMcraft-0.7.8.0-d89c0c6a-2454-4e9e-ab03-738dc3d3a7ca",
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "SBOMcraft",
   "comment": "Data Confidentiality: TLP:CLEAR | Type: Deployed | Generation Context: Deployed",
   "creationInfo": {
-    "created": "2026-12-03T11:46:13Z",
+    "created": "2026-12-04T09:53:12Z",
     "creators": [
       "Person: XZ Manj",
       "Tool: py-sbom-mini-1.1.0"
@@ -66,6 +66,32 @@
       ]
     },
     {
+      "name": "ijson",
+      "SPDXID": "SPDXRef-Package-ijson",
+      "versionInfo": "3.6.0",
+      "supplier": "Organization: Rodrigo Tobar",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-3-Clause AND ISC",
+      "licenseDeclared": "BSD-3-Clause AND ISC",
+      "copyrightText": "Copyright (c) Rodrigo Tobar",
+      "summary": "Iterative JSON parser with standard Python iterator interfaces",
+      "homepage": "https://github.com/ICRAR/ijson",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/ijson@3.6.0"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2b46b727320a9ed40e1328af07e777d322c8f269672c510cac47e2ae95fc56f7"
+        }
+      ]
+    },
+    {
       "name": "packageurl-python",
       "SPDXID": "SPDXRef-Package-packageurl-python",
       "versionInfo": "0.17.6",
@@ -94,7 +120,7 @@
     {
       "name": "cyclonedx-python-lib",
       "SPDXID": "SPDXRef-Package-cyclonedx-python-lib",
-      "versionInfo": "11.12.0",
+      "versionInfo": "11.14.0",
       "supplier": "Organization: Paul Horton",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
@@ -107,13 +133,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:pypi/cyclonedx-python-lib@11.12.0"
+          "referenceLocator": "pkg:pypi/cyclonedx-python-lib@11.14.0"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "3c8030e8dfa0b1df3c9e7153c4eb01e57c65f0793f276bfee79633f1d0c4ace1"
+          "checksumValue": "ecc6410767e693a61706d6e0806cf0e15772bde813cd052338153014a76775c6"
         }
       ]
     },
@@ -140,32 +166,6 @@
         {
           "algorithm": "SHA256",
           "checksumValue": "453eff898da8fdba4c01a0c3152892e3353d0bbf20c68e4a1b4d08b6d3886b22"
-        }
-      ]
-    },
-    {
-      "name": "ijson",
-      "SPDXID": "SPDXRef-Package-ijson",
-      "versionInfo": "3.6.0",
-      "supplier": "Organization: Rodrigo Tobar",
-      "downloadLocation": "NOASSERTION",
-      "filesAnalyzed": false,
-      "licenseConcluded": "BSD-3-Clause AND ISC",
-      "licenseDeclared": "BSD-3-Clause AND ISC",
-      "copyrightText": "Copyright (c) Rodrigo Tobar",
-      "summary": "Iterative JSON parser with standard Python iterator interfaces",
-      "homepage": "https://github.com/ICRAR/ijson",
-      "externalRefs": [
-        {
-          "referenceCategory": "PACKAGE-MANAGER",
-          "referenceType": "purl",
-          "referenceLocator": "pkg:pypi/ijson@3.6.0"
-        }
-      ],
-      "checksums": [
-        {
-          "algorithm": "SHA256",
-          "checksumValue": "2b46b727320a9ed40e1328af07e777d322c8f269672c510cac47e2ae95fc56f7"
         }
       ]
     },
@@ -224,7 +224,7 @@
     {
       "name": "py-serializable",
       "SPDXID": "SPDXRef-Package-py-serializable",
-      "versionInfo": "2.1.0",
+      "versionInfo": "2.2.0",
       "supplier": "Organization: Paul Horton",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
@@ -237,13 +237,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:pypi/py-serializable@2.1.0"
+          "referenceLocator": "pkg:pypi/py-serializable@2.2.0"
         }
       ],
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "addc499cdfde40cfa4b5b3feab3e6e17ce15811b3a9cfe2c2821b18e90ebf6f1"
+          "checksumValue": "b019824b1fb63e2d7913c725296d306d26cf0e14dc225c0c0b3edd21707aa3a7"
         }
       ]
     },
