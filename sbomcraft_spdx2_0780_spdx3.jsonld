@@ -183,7 +183,8 @@
       ],
       "software_sbomType": [
         "deployed"
-      ]
+      ],
+      "comment": "Data Confidentiality: TLP:CLEAR | Type: Deployed | Generation Context: Deployed"
     },
     {
       "creationInfo": "_:creationinfo",
@@ -201,7 +202,7 @@
       "type": "CreationInfo",
       "@id": "_:creationinfo",
       "specVersion": "3.0.1",
-      "created": "2026-12-04T10:11:36Z",
+      "created": "2026-12-04T09:53:12Z",
       "createdBy": [
         "http://spdx.org/spdxdocs/SBOMcraft-0.7.8.0-d89c0c6a-2454-4e9e-ab03-738dc3d3a7ca-specv3#SPDXRef-Actor-Person-XZ-Manj"
       ],

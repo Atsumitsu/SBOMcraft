@@ -51,7 +51,7 @@ VALID_RELATIONSHIP_TYPES = {
 
 # ライセンスの「主張なし」「なし」を表す SPDX 3.0.1 の予約個体（ExpandedLicensing の IndividualLicensingInfo）
 # 仕様ページ: model/ExpandedLicensing/Individuals/NoAssertionLicense（NoneLicense は同じ形と想定）
-# ※ SHACL での検証は未実施
+# ※ SHACL で検証済
 NO_ASSERTION_LICENSE_IRI = "https://spdx.org/rdf/3.0.1/terms/ExpandedLicensing/NoAssertionLicense"
 NONE_LICENSE_IRI = "https://spdx.org/rdf/3.0.1/terms/ExpandedLicensing/NoneLicense"
 
@@ -138,7 +138,7 @@ def to_spdx3_hash_algorithm(algo):
     """SPDX 2.3 のチェックサムアルゴリズム名を 3.0.1 の HashAlgorithm 語彙に変換する。
     語彙にないものは "other" を返す。"""
     if not algo:
-        return "sha256"
+        return "other"      # アルゴリズムが不明なものを sha256 と偽らない
     if algo in VALID_HASH_ALGORITHMS:
         return algo
     key = algo.upper().replace("-", "").replace("_", "")
@@ -268,6 +268,11 @@ def convert_node_to_spdx3(root_node, output_path: str, meta_data: dict = None):
     tool_id = parse_and_create_actor(tool_str, "Tool")
 
     created_by_ids = [creator_id] if creator_id else []
+    if not created_by_ids:
+        # 3.0.1 では createdBy が 1 件以上必須（JSON Schema・SHACL とも違反になる）。無効なファイルを黙って書かない
+        raise ValueError(
+            "作成者（createdBy）が空です。SPDX 3.0.1 では 1 件以上が必須です"
+            "（NOASSERTION / NONE は作成者に使えません）")
     created_using_ids = [tool_id] if tool_id else []
 
     # CreationInfo ノード自体の定義
@@ -423,7 +428,10 @@ def convert_node_to_spdx3(root_node, output_path: str, meta_data: dict = None):
         hashes_list = []
         if checksums:
             for cs in checksums:
-                algo = to_spdx3_hash_algorithm(cs.get("algorithm", "SHA256"))
+                if not (cs.get("algorithm") or "").strip():
+                    report["warnings"].append(
+                        f"{pkg_id}: ハッシュの algorithm が空のため other とした（値: {str(cs.get('checksumValue', ''))[:16]}…）")
+                algo = to_spdx3_hash_algorithm((cs.get("algorithm") or "").strip())
                 val = cs.get("checksumValue", "")
                 if isinstance(val, str) and val.strip() and val.strip().upper() not in ("NOASSERTION", "NONE"):
                     hashes_list.append({
@@ -544,6 +552,17 @@ def convert_node_to_spdx3(root_node, output_path: str, meta_data: dict = None):
         graph_nodes.append(custom_license_obj)
 
     # 6. 依存関係リレーションシップノード（type: "Relationship"）の動的生成と追加
+    # SHACL は Relationship の from / to が「文書内の Element」であることを求める。
+    # 出力した要素（パッケージ・文書本体）に解決できない端（ファイル、NOASSERTION、NONE、dangling）を持つ関係は出力しない
+    document_id = f"{base_ns}#SPDXRef-DOCUMENT"
+    exportable_ids = set(package_ids) | {document_id}
+
+    def _to_iri(raw):
+        raw = (raw or "").strip()
+        if not raw:
+            return ""
+        return raw if raw.startswith("http") else f"{base_ns}#{raw}"
+
     dependency_relationship_ids = []
     for idx, rel_node in enumerate(relationships_to_process):
         rel_props = getattr(rel_node, "properties", {})
@@ -551,6 +570,11 @@ def convert_node_to_spdx3(root_node, output_path: str, meta_data: dict = None):
         el_id = rel_props.get("spdxElementId", "")
         rel_id = rel_props.get("relatedSpdxElement", "")
         rel_type_raw = rel_props.get("relationshipType", "dependsOn")
+
+        if _to_iri(el_id) not in exportable_ids or _to_iri(rel_id) not in exportable_ids:
+            report["warnings"].append(
+                f"関係の端が出力した要素に無いため、関係を出力しなかった: {rel_type_raw} {el_id} -> {rel_id}")
+            continue
         
         # IDのURI形式への正規化
         if el_id and not el_id.startswith("http"):
@@ -572,14 +596,13 @@ def convert_node_to_spdx3(root_node, output_path: str, meta_data: dict = None):
             "to": [rel_id] if rel_id else [],
             "relationshipType": rel_type
         }
-        if rel_type == "other" and rel_type_raw != "other":
+        if rel_type == "other" and str(rel_type_raw).lower() != "other":
             relationship_obj["comment"] = f"Original relationshipType: {rel_type_raw}"
             report["warnings"].append(
                 f"関係タイプ {rel_type_raw!r} は 3.0.1 の語彙に変換できないため、other にした: {el_id} -> {rel_id}")
         graph_nodes.append(relationship_obj)
 
-    # 7. Sbom（ドキュメント本体）クラスの構築
-    document_id = f"{base_ns}#SPDXRef-DOCUMENT"
+    # 7. Sbom（ドキュメント本体）クラスの構築（document_id は手順 6 の前で定義済み）
     
     # すべての作成された要素（Package、依存用Rel、ライセンス用Rel、カスタムライセンス）を包含
     all_element_ids = (package_ids + dependency_relationship_ids + license_relationship_ids
@@ -606,7 +629,7 @@ def convert_node_to_spdx3(root_node, output_path: str, meta_data: dict = None):
 
     # 7b. SpdxDocument（dataLicense を持てるのは SpdxDocument だけ）
     # dataLicense の範囲は AnyLicenseInfo なので、ライセンス式の要素を指す。
-    # ※ rootElement / element の持たせ方は SHACL での検証が必要
+    # ※ rootElement / element の持たせ方は SHACL で検証済
     spdx_document_id = f"{base_ns}/document0"
     data_license_target = license_target(data_license_raw)
     spdx_document = {
