@@ -310,6 +310,7 @@ class Spdx3ExportDialog(QDialog):
         return {
             "document_name": self.doc_name_input.text().strip(),
             "document_namespace": self.info["document_namespace"],
+            "creators": [c for c in (self.existing_meta.get("creators") or []) if isinstance(c, str)],
             "creator": formatted_creator,
             "creator_name": creator_name,
             "creator_type": creator_type,

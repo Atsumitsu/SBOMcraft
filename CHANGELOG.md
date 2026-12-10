@@ -6,6 +6,17 @@ SBOMcraft のすべての重要な変更はこのファイルに記録されま�
 ---
 
 ## [Unreleased]
+### 変更 (Changed)
+* **SPDX 3.0.1 変換を、公式の v2.3→v3.0 変換規則に合わせて見直し**
+  * Relationship の型を公式の対応表で変換（`DEPENDENCY_OF` 系は from/to を入れ替え、`BUILD_DEPENDENCY_OF` 等は LifecycleScopedRelationship に）
+  * `NONE` / `NOASSERTION` を宛先とする関係を `completeness` で出力
+  * 外部参照: purl の複数件・comment 付きは externalIdentifier、swid / gitoid / swh、その他は externalRef に出力
+  * Agent: メールを externalIdentifier に、種別不明は Agent、supplier の Tool は SoftwareAgent、元の creators をすべて出力
+  * 日付（release / built / validUntil）、primaryPackagePurpose、description、sourceInfo、attributionTexts、packageVerificationCode、licenseComments、seeAlsos、licenseListVersion を出力
+  * ルート要素を DESCRIBES / documentDescribes から決定（無ければ先頭のパッケージ）
+  * 複合ライセンス式の LicenseRef- を simplelicensing_customIdToUri で結び付け
+  * 出力しなかった文書直下の項目（snippets / annotations / externalDocumentRefs）をログに表示
+  * File / Annotation / Snippet / externalDocumentRefs は未対応のまま
 
 ---
 ## [v0.7.8.0] - 2026-12-04

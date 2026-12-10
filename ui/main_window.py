@@ -621,7 +621,8 @@ class MainWindow(QMainWindow):
 
         for key, label_key in (("unexported_properties", "main.log.spdx3_unexported_props"),
                                ("unexported_external_refs", "main.log.spdx3_unexported_refs"),
-                               ("unexported_nodes", "main.log.spdx3_unexported_nodes")):
+                               ("unexported_nodes", "main.log.spdx3_unexported_nodes"),
+                               ("unexported_document_properties", "main.log.spdx3_unexported_doc")):
             counts = report.get(key) or {}
             if counts:
                 self._log_html("warn", html.escape(t(label_key, items=self._top_items(counts))))

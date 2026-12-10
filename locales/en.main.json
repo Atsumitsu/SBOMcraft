@@ -167,6 +167,7 @@
   "main.log.spdx3_unexported_props": "Package properties not written to 3.0.1: {items}",
   "main.log.spdx3_unexported_refs": "externalRefs types not written to 3.0.1: {items}",
   "main.log.spdx3_unexported_nodes": "Nodes not written to 3.0.1: {items}",
+  "main.log.spdx3_unexported_doc": "Document-level items not written to 3.0.1: {items}",
   "main.log.spdx3_warnings": "{n} warning(s) during conversion:",
   "main.log.spdx3_more": " (and {n} more)"
 }

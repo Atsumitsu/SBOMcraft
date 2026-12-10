@@ -167,6 +167,7 @@
   "main.log.spdx3_unexported_props": "3.0.1 に出力しなかった Package のプロパティ: {items}",
   "main.log.spdx3_unexported_refs": "3.0.1 に出力しなかった externalRefs の種別: {items}",
   "main.log.spdx3_unexported_nodes": "3.0.1 に出力しなかったノード: {items}",
+  "main.log.spdx3_unexported_doc": "3.0.1 に出力しなかった文書の項目: {items}",
   "main.log.spdx3_warnings": "変換時の警告が {n} 件あります:",
   "main.log.spdx3_more": "（ほか {n} 件）"
 }
