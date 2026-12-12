@@ -66,10 +66,11 @@ The display language is automatically selected based on the Windows display lang
 
 ### SPDX 3.0.1 JSON-LD Conversion
 
-- Convert SPDX 2.3 JSON documents into SPDX 3.0.1 JSON-LD format.
-- This feature is currently experimental and supports a limited set of fields.
-
-For details, see spdx3_conversion_guide.md.
+- A feature for converting from SPDX 2.3 JSON to SPDX 3.0.1 JSON-LD is provided.
+- This is currently an experimental feature and supports only a subset of fields.
+- Files, annotations, snippets, and `externalDocumentRefs` are not supported.
+- For further details, please refer to `spdx3_conversion_guide.md`.
+- For details, see spdx3_conversion_guide.md.
 
 ### License Verification
 

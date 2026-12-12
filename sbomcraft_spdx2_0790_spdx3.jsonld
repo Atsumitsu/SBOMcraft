@@ -1,0 +1,476 @@
+{
+  "@context": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld",
+  "@graph": [
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "SpdxDocument",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3/document0",
+      "name": "SBOMcraft",
+      "dataLicense": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-5",
+      "rootElement": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-DOCUMENT"
+      ],
+      "element": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-DOCUMENT",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-RootPackage",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-PySide6",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-cyclonedx-python-lib",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-ijson",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-openpyxl",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-packageurl-python",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-Dependency-0",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-Dependency-1",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-Dependency-2",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-Dependency-3",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-Dependency-4",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-Dependency-5",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-DeclaredLicense-0",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-ConcludedLicense-0",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-DeclaredLicense-1",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-ConcludedLicense-1",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-DeclaredLicense-2",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-ConcludedLicense-2",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-DeclaredLicense-3",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-ConcludedLicense-3",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-DeclaredLicense-4",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-ConcludedLicense-4",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-DeclaredLicense-5",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-ConcludedLicense-5",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-0",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-1",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-2",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-3",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-4",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-5"
+      ]
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "software_Sbom",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-DOCUMENT",
+      "name": "SBOMcraft",
+      "rootElement": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-RootPackage"
+      ],
+      "element": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-RootPackage",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-PySide6",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-cyclonedx-python-lib",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-ijson",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-openpyxl",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-packageurl-python",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-Dependency-0",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-Dependency-1",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-Dependency-2",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-Dependency-3",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-Dependency-4",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-Dependency-5",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-DeclaredLicense-0",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-ConcludedLicense-0",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-DeclaredLicense-1",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-ConcludedLicense-1",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-DeclaredLicense-2",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-ConcludedLicense-2",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-DeclaredLicense-3",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-ConcludedLicense-3",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-DeclaredLicense-4",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-ConcludedLicense-4",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-DeclaredLicense-5",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-ConcludedLicense-5",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-0",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-1",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-2",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-3",
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-4"
+      ],
+      "software_sbomType": [
+        "deployed"
+      ]
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Person",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Actor-Person-XZ-Manj",
+      "name": "XZ Manj"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Tool",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Actor-Tool-py-sbom-mini-1.1.0",
+      "name": "py-sbom-mini-1.1.0"
+    },
+    {
+      "type": "CreationInfo",
+      "@id": "_:creationinfo",
+      "specVersion": "3.0.1",
+      "created": "2026-12-12T09:04:36Z",
+      "createdBy": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Actor-Person-XZ-Manj"
+      ],
+      "createdUsing": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Actor-Tool-py-sbom-mini-1.1.0"
+      ]
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-0",
+      "simplelicensing_licenseExpression": "Apache-2.0"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Relationship",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-DeclaredLicense-0",
+      "from": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-RootPackage",
+      "to": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-0"
+      ],
+      "relationshipType": "hasDeclaredLicense"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Relationship",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-ConcludedLicense-0",
+      "from": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-RootPackage",
+      "to": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-0"
+      ],
+      "relationshipType": "hasConcludedLicense"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "software_Package",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-RootPackage",
+      "name": "SBOMcraft",
+      "software_packageVersion": "0.7.9.0",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "7b976b33e665c679e0725bc15eafb68b31aacf7545bc84c1a871c8b6d0987c7e"
+        }
+      ],
+      "software_packageUrl": "pkg:generic/SBOMcraft@0.7.9.0",
+      "software_copyrightText": "Copyright (c) 2026 XZ Manj. All rights reserved.",
+      "software_downloadLocation": "https://github.com/Atsumitsu/SBOMcraft",
+      "summary": "Root application container for the project",
+      "comment": "Generation Context: Deployed",
+      "suppliedBy": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Actor-Person-XZ-Manj"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-1",
+      "simplelicensing_licenseExpression": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Relationship",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-DeclaredLicense-1",
+      "from": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-PySide6",
+      "to": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-1"
+      ],
+      "relationshipType": "hasDeclaredLicense"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-2",
+      "simplelicensing_licenseExpression": "LGPL-3.0-only"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Relationship",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-ConcludedLicense-1",
+      "from": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-PySide6",
+      "to": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-2"
+      ],
+      "relationshipType": "hasConcludedLicense"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Organization",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Actor-Organization-Qt-for-Python-Team",
+      "name": "Qt for Python Team"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "software_Package",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-PySide6",
+      "name": "PySide6",
+      "software_packageVersion": "6.12.0",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "453eff898da8fdba4c01a0c3152892e3353d0bbf20c68e4a1b4d08b6d3886b22"
+        }
+      ],
+      "software_packageUrl": "pkg:pypi/pyside6@6.12.0",
+      "software_copyrightText": "Copyright (c) Qt for Python Team",
+      "software_homePage": "https://pyside.org",
+      "summary": "Python bindings for the Qt cross-platform application and UI framework",
+      "suppliedBy": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Actor-Organization-Qt-for-Python-Team"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Relationship",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-DeclaredLicense-2",
+      "from": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-cyclonedx-python-lib",
+      "to": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-0"
+      ],
+      "relationshipType": "hasDeclaredLicense"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Relationship",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-ConcludedLicense-2",
+      "from": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-cyclonedx-python-lib",
+      "to": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-0"
+      ],
+      "relationshipType": "hasConcludedLicense"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Organization",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Actor-Organization-Paul-Horton",
+      "name": "Paul Horton"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "software_Package",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-cyclonedx-python-lib",
+      "name": "cyclonedx-python-lib",
+      "software_packageVersion": "11.14.0",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "ecc6410767e693a61706d6e0806cf0e15772bde813cd052338153014a76775c6"
+        }
+      ],
+      "software_packageUrl": "pkg:pypi/cyclonedx-python-lib@11.14.0",
+      "software_copyrightText": "Copyright (c) OWASP Foundation. All Rights Reserved.",
+      "software_homePage": "https://github.com/CycloneDX/cyclonedx-python-lib/#readme",
+      "summary": "Python library for CycloneDX",
+      "suppliedBy": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Actor-Organization-Paul-Horton"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-3",
+      "simplelicensing_licenseExpression": "BSD-3-Clause AND ISC"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Relationship",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-DeclaredLicense-3",
+      "from": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-ijson",
+      "to": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-3"
+      ],
+      "relationshipType": "hasDeclaredLicense"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Relationship",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-ConcludedLicense-3",
+      "from": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-ijson",
+      "to": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-3"
+      ],
+      "relationshipType": "hasConcludedLicense"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Organization",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Actor-Organization-Rodrigo-Tobar",
+      "name": "Rodrigo Tobar"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "software_Package",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-ijson",
+      "name": "ijson",
+      "software_packageVersion": "3.6.0",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "2b46b727320a9ed40e1328af07e777d322c8f269672c510cac47e2ae95fc56f7"
+        }
+      ],
+      "software_packageUrl": "pkg:pypi/ijson@3.6.0",
+      "software_copyrightText": "Copyright (c) Rodrigo Tobar",
+      "software_homePage": "https://github.com/ICRAR/ijson",
+      "summary": "Iterative JSON parser with standard Python iterator interfaces",
+      "suppliedBy": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Actor-Organization-Rodrigo-Tobar"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-4",
+      "simplelicensing_licenseExpression": "MIT"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Relationship",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-DeclaredLicense-4",
+      "from": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-openpyxl",
+      "to": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-4"
+      ],
+      "relationshipType": "hasDeclaredLicense"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Relationship",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-ConcludedLicense-4",
+      "from": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-openpyxl",
+      "to": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-4"
+      ],
+      "relationshipType": "hasConcludedLicense"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Organization",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Actor-Organization-See-AUTHORS",
+      "name": "See AUTHORS"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "software_Package",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-openpyxl",
+      "name": "openpyxl",
+      "software_packageVersion": "3.1.5",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "216b3b8fc441713d39f2b621dbba340dd3b00e35fa226cb71fdcc4e45ff063f3"
+        }
+      ],
+      "software_packageUrl": "pkg:pypi/openpyxl@3.1.5",
+      "software_copyrightText": "Copyright (c) See AUTHORS",
+      "software_homePage": "https://openpyxl.readthedocs.io",
+      "summary": "A Python library to read/write Excel 2010 xlsx/xlsm files",
+      "suppliedBy": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Actor-Organization-See-AUTHORS"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Relationship",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-DeclaredLicense-5",
+      "from": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-packageurl-python",
+      "to": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-4"
+      ],
+      "relationshipType": "hasDeclaredLicense"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Relationship",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-ConcludedLicense-5",
+      "from": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-packageurl-python",
+      "to": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-4"
+      ],
+      "relationshipType": "hasConcludedLicense"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Organization",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Actor-Organization-the-purl-authors",
+      "name": "the purl authors"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "software_Package",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-packageurl-python",
+      "name": "packageurl-python",
+      "software_packageVersion": "0.17.6",
+      "verifiedUsing": [
+        {
+          "type": "Hash",
+          "algorithm": "sha256",
+          "hashValue": "3aa736c878079279e13ac0feec939e892728e63d2e134620936b1ba3cd5b9002"
+        }
+      ],
+      "software_packageUrl": "pkg:pypi/packageurl-python@0.17.6",
+      "software_copyrightText": "Copyright (c) the purl authors",
+      "software_homePage": "https://github.com/package-url/packageurl-python",
+      "summary": "A purl aka. Package URL parser and builder",
+      "suppliedBy": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Actor-Organization-the-purl-authors"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Relationship",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-Dependency-0",
+      "from": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-DOCUMENT",
+      "to": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-RootPackage"
+      ],
+      "relationshipType": "describes"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Relationship",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-Dependency-1",
+      "from": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-RootPackage",
+      "to": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-PySide6"
+      ],
+      "relationshipType": "dependsOn"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Relationship",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-Dependency-2",
+      "from": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-RootPackage",
+      "to": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-cyclonedx-python-lib"
+      ],
+      "relationshipType": "dependsOn"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Relationship",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-Dependency-3",
+      "from": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-RootPackage",
+      "to": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-ijson"
+      ],
+      "relationshipType": "dependsOn"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Relationship",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-Dependency-4",
+      "from": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-RootPackage",
+      "to": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-openpyxl"
+      ],
+      "relationshipType": "dependsOn"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "Relationship",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Relationship-Dependency-5",
+      "from": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-RootPackage",
+      "to": [
+        "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-Package-packageurl-python"
+      ],
+      "relationshipType": "dependsOn"
+    },
+    {
+      "creationInfo": "_:creationinfo",
+      "type": "simplelicensing_LicenseExpression",
+      "spdxId": "http://spdx.org/spdxdocs/SBOMcraft-0.7.9.0-22d4d1bf-fc3e-4914-b285-4ff19a5f1356-specv3#SPDXRef-LicenseExpression-5",
+      "simplelicensing_licenseExpression": "CC0-1.0"
+    }
+  ]
+}
