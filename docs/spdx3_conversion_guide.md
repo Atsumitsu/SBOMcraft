@@ -256,7 +256,7 @@ SPDX 3.0.1 では、SBOM を作った人・ツール・日時・種類などの�
 - 元・宛先のどちらかが、出力した要素（パッケージ・文書本体）に解決できない関係（ファイル、存在しない ID）は、**出力せず警告を出します。**
 - 2.3 の `SPDXRef-DOCUMENT` は、`software_Sbom` を指します。
 - **`relatedSpdxElement` が `NONE` / `NOASSERTION` の関係**は、`completeness`（`NONE` → `complete`、`NOASSERTION` → `noAssertion`）を付けて、`to` に 3.0.1 の予約個体（`NoneElement` / `NoAssertionElement`）を入れます。向きを入れ替える型（下表の「入替」）の場合は、出力せず警告します。
-  - この変換は、`spdx3-validate` での検証が未実施です。問題が出る場合は、`core/spdx3_exporter.py` の `EMIT_NONE_ASSERTION_RELATIONSHIPS` を `False` にすると、従来どおり出力しなくなります。
+  - この変換は、`check-jsonschema` と `spdx3-validate` の両方を通過することを確認しています（[9 章](#9-変換後の確認任意)）。出力したくない場合は、`core/spdx3_exporter.py` の `EMIT_NONE_ASSERTION_RELATIONSHIPS` を `False` にすると、出力しなくなります。
 
 **関係タイプの変換**（公式の対応表）
 
@@ -414,7 +414,6 @@ CISA 2026 の最小要件に関わる項目です。**元の SBOM に値が無�
 - **ファイルを指す Relationship は出力されません。** ファイル情報を出力しないため、`CONTAINS` などでファイルを指す関係は、警告を出して省略します（存在しない要素を参照する関係を出すと、SHACL 検証に失敗するためです）。ファイルを使っている SBOM では、関係が減る点にご注意ください。
 - **元が `NOASSERTION` / `NONE` / 存在しない ID の Relationship**、**宛先が存在しない ID の Relationship** も、同じく出力されません（警告が出ます）。宛先が `NONE` / `NOASSERTION` の関係は、`completeness` で表します（[4.4](#44-relationship関係)）。
 - **ルート要素**は、`DESCRIBES` / `documentDescribes` で示されたパッケージで、無ければ先頭のパッケージです（[4.1](#41-文書全体と-id)）。
-- **`NONE` / `NOASSERTION` を宛先とする関係**と、**複合ライセンス式の中の `LicenseRef-` の `customIdToUri`** は、JSON Schema には沿っていますが、`spdx3-validate` での検証が未実施です（[9 章](#9-変換後の確認任意)）。
 - **`downloadLocation` / `homepage` が `NOASSERTION` / `NONE` のとき**は、出力しません。SPDX の公式オンラインツールは、これらを文字列で出力する場合があります。
 - **File・Annotation・Snippet・`externalDocumentRefs`** は未対応です。
 - 元に `documentNamespace` が無い場合、**変換のたびに ID が変わります**。同じ SBOM の変換結果を比較する場合は、ご注意ください。
@@ -440,7 +439,16 @@ spdx3-validate --json <出力ファイル>
 
 次の最小サンプル 8 件（ライセンスの NOASSERTION / NONE、supplier の欠落、name・version・hash・purl の欠落、外部参照、関係タイプ、ファイル、documentNamespace なし、LicenseRef-）を変換し、`check-jsonschema` 0.40.0 と `spdx3-validate` 0.0.7 の両方を通過することを確認しています（2026-12-06）。作成者が `NOASSERTION` のサンプルは、変換が書き出し前にエラーで止まります。これは、確認した範囲の結果であり、すべての SBOM での適合を保証するものではありません。
 
-> **要再検証**: この確認は、公式の変換規則に合わせた見直し（関係タイプの対応表、外部参照、日付・purpose、Agent、ルート要素、`NONE` / `NOASSERTION` の関係、`customIdToUri`）の**前**のものです。変更後の出力は、単体テスト（`test/test_spdx3_exporter.py`）と実 SBOM の変換で確認していますが、上の 2 つのツールでの検証は、これから行う必要があります。
+### 見直し後の検証（2026-12-10）
+
+公式の変換規則に合わせた見直し（関係タイプの対応表、外部参照、日付・purpose、Agent、ルート要素、`NONE` / `NOASSERTION` の関係、`customIdToUri` など）のあと、次の 2 件の変換結果を、`check-jsonschema` と `spdx3-validate` の両方で検証し、エラーなしで通過することを確認しています。
+
+| サンプル | 内容 |
+|---|---|
+| 実 SBOM（SBOMcraft 0.7.8.0 の SBOM） | 17 パッケージ・20 関係・抽出ライセンス 1 件 |
+| 合成サンプル | 関係の入れ替えとスコープ、`NONE` / `NOASSERTION` を宛先とする関係、未知の関係タイプ（`other`）、メール付き Agent、種別不明の Agent、`supplier` の `Tool:`（`SoftwareAgent`）、複数の purl・cpe23・swid・gitoid・advisory・未知の `referenceType`、`packageVerificationCode`、日付・purpose、`LicenseRef-` を含む複合ライセンス式（`customIdToUri`）、`licenseListVersion`、`licenseComments`、`documentDescribes`、複数の `creators` |
+
+これも、確認した範囲の結果であり、すべての SBOM での適合を保証するものではありません。上のサンプルに含まれない入力（例: `DEPENDENCY_OF` 系以外の入れ替え型、ファイルを指す関係など）は、単体テストで語彙・参照の整合を確認しているのみです。
 
 ---
 
@@ -451,7 +459,7 @@ spdx3-validate --json <出力ファイル>
 | 公式の変換 | 状況 |
 |---|---|
 | Relationship の型の対応表（入れ替え・LifecycleScope） | 対応（[4.4](#44-relationship関係)） |
-| `NONE` / `NOASSERTION` を宛先とする関係（`completeness`） | 対応（要検証） |
+| `NONE` / `NOASSERTION` を宛先とする関係（`completeness`） | 対応 |
 | Agent: Person / Organization / Tool の分解、メールの `externalIdentifier` 化 | 対応 |
 | Agent: 種別が不明なものは `Agent` | 対応 |
 | ExternalIdentifier: cpe22 / cpe23 / swid / packageUrl | 対応 |

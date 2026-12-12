@@ -1,6 +1,6 @@
 # test/test_validator.py
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 SBOMcraft Project
+# Copyright (c) 2026 XZ Manj
 """core/validator.py のテスト（Qt 不要）。 実行: python -m unittest discover -s test -v"""
 
 import copy

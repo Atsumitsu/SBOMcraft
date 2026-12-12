@@ -12,7 +12,7 @@ from ui.main_window import MainWindow
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
-    settings = QSettings("MyCompany", "SBOMViewer")
+    settings = QSettings("Atsumitsu", "SBOMcraft")
 
     lang = i18n.set_language(str(settings.value("language", "auto")))
     qt_tr = QTranslator(app)       # QFileDialog / QMessageBox 標準ボタンなど。en は組み込みなので load 不要

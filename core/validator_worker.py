@@ -1,6 +1,6 @@
 # core/validator_worker.py
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 SBOMcraft Project
+# Copyright (c) 2026 XZ Manj
 """メモリ上の SBOM 辞書をバックグラウンドで検証し、進捗をシグナルで通知するスレッド。
 検証ロジックとレポート生成は core/validator.py にある（このクラスは呼び出すだけ）。"""
 

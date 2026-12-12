@@ -1,6 +1,6 @@
 # core/spdx3_exporter.py
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 SBOMcraft Project
+# Copyright (c) 2026 XZ Manj
 """
 SBOMcraft の内部ツリー（SPDX 2.3）から SPDX 3.0.1 JSON-LD を作る（Qt 非依存）。
 
@@ -88,7 +88,7 @@ NO_ASSERTION_LICENSE_IRI = "https://spdx.org/rdf/3.0.1/terms/ExpandedLicensing/N
 NONE_LICENSE_IRI = "https://spdx.org/rdf/3.0.1/terms/ExpandedLicensing/NoneLicense"
 
 # Relationship の to に使う、Core の予約個体（2.3 の relatedSpdxElement が NOASSERTION / NONE のとき）
-# ※ spdx3-validate（SHACL）での検証は未実施。問題があれば EMIT_NONE_ASSERTION_RELATIONSHIPS = False にする
+# ※ check-jsonschema / spdx3-validate（SHACL）で検証済（2026-12-10）。出力したくない場合は False にする
 NO_ASSERTION_ELEMENT_IRI = "https://spdx.org/rdf/3.0.1/terms/Core/NoAssertionElement"
 NONE_ELEMENT_IRI = "https://spdx.org/rdf/3.0.1/terms/Core/NoneElement"
 EMIT_NONE_ASSERTION_RELATIONSHIPS = True

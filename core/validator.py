@@ -1,6 +1,6 @@
 # core/validator.py
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 SBOMcraft Project
+# Copyright (c) 2026 XZ Manj
 """
 SBOM 適合性検証エンジン（NTIA 最小要件 / CISA 2026 拡張要件）。Qt 非依存。
 

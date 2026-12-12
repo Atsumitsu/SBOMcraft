@@ -6,6 +6,9 @@ SBOMcraft のすべての重要な変更はこのファイルに記録されま�
 ---
 
 ## [Unreleased]
+
+---
+## [v0.7.9.0] - 2026-12-12
 ### 変更 (Changed)
 * **SPDX 3.0.1 変換を、公式の v2.3→v3.0 変換規則に合わせて見直し**
   * Relationship の型を公式の対応表で変換（`DEPENDENCY_OF` 系は from/to を入れ替え、`BUILD_DEPENDENCY_OF` 等は LifecycleScopedRelationship に）

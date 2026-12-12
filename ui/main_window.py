@@ -54,7 +54,7 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("SBOMcraft")
-        self.settings = QSettings("MyCompany", "SBOMViewer")
+        self.settings = QSettings("Atsumitsu", "SBOMcraft")
         self.last_dir = self.settings.value("last_directory", "")
         self.current_root_node = None
         self.current_file_path = ""
